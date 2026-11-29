@@ -1,0 +1,34 @@
+{
+ "id": "0501-k3t-traning",
+ "spar": "sammanslagning-korrelation",
+ "syfte": "K3 med A2T över 400 m (K3 hade störst säker vinst, kvot våt +0,062, men föll i fjällen).",
+ "kor": [
+  [
+   "uv",
+   "run",
+   "python",
+   "experiments/analys/sammanslagning.py",
+   "kor",
+   "K3T",
+   "--del",
+   "traning"
+  ],
+  [
+   "uv",
+   "run",
+   "python",
+   "experiments/analys/domare.py",
+   "tabell",
+   "K3T",
+   "--mot",
+   "A2T",
+   "--del",
+   "traning"
+  ]
+ ],
+ "dom": {
+  "domare": "analys",
+  "fil": "/data/analys/domare_v2/tabell_K3T_mot_A2T_traning.json"
+ },
+ "max_min": 900
+}

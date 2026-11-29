@@ -18,18 +18,18 @@ Taken (`"tak": true`) är diagnoser som ser facit; deras säkra vinst är svaret
 
 | spår | idé | tak (källa) | startad | budget kvar | läge |
 |---|---|---|---|---|---|
-| sammanslagning-lard (nytt, användarens beställning 2026-11-23) | gradient boosting ur radarn, omgivningen, avståndet, höjden och årstiden, ensam eller som bakgrund till OI | A2T:s OI förutsätter normalfördelade fel och en fast korrelation; nederbörden har nollor, skevhet, intensitetsberoende fel och vädrets korrelation | 2026-11-23 | 3 till 4 varianter och valideringar på villkor, 3 veckor | i kön (0410 till 0441) |
 | sammanslagning-cm (nytt, användarens beställning 2026-11-23) | conditional merging: radarns form, mätarnas nivå, L 20, 40, 80 km och som kvot | A2T:s OI förutsätter normalfördelade fel och en fast korrelation; nederbörden har nollor, skevhet, intensitetsberoende fel och vädrets korrelation | 2026-11-23 | 3 till 4 varianter och valideringar på villkor, 3 veckor | i kön (0410 till 0441) |
 | sammanslagning-korrelation (nytt, användarens beställning 2026-11-23) | OI med korrelationslängden ur radarfältet och bakgrundsfel som växer med intensiteten | A2T:s OI förutsätter normalfördelade fel och en fast korrelation; nederbörden har nollor, skevhet, intensitetsberoende fel och vädrets korrelation | 2026-11-23 | 3 till 4 varianter och valideringar på villkor, 3 veckor | i kön (0410 till 0441) |
-| sammanslagning-tvasteg (nytt, användarens beställning 2026-11-23) | först om det regnar (indikator), sedan hur mycket | A2T:s OI förutsätter normalfördelade fel och en fast korrelation; nederbörden har nollor, skevhet, intensitetsberoende fel och vädrets korrelation | 2026-11-23 | 3 till 4 varianter och valideringar på villkor, 3 veckor | i kön (0410 till 0441) |
-| opera-analys (nytt) | OPERA i glappet vid Riksgränsen med ringmasken mot OPERA:s eget klotter och med nivån matchad mot SMHI; A0O fälldes bara av falska ekon | glappet: SMHI 0 där OPERA har regn i 59 % av rutbilderna med stråle över 2 km (0010) | 2026-11-23 | 6 experiment (3 och 3 valideringar på villkor), 2 veckor | i kön (0340 till 0352) |
-| ensemble-rorelse (nytt, en annan metod) | kedjan med flera rörelsefält, medelvärdet för läget och kedjans fördelning för värdena, så att topparna inte planas ut som med utjämningen | lokal förskjutning CSI 1 mm upp till +0,10 vid 1 h (0010) | 2026-11-23 | 7 experiment, 3 veckor | i kön (0360 till 0381) |
 | opera-bortfall (ur kallor-bortfall; 0300 och 0301 fällda av söm, volym och mätarna, nu med nivå och mjuk kant) | vid radarbortfall driftens utfyllnad de första 30 eller 60 minuterna, sedan OPERA | OPERA i hålet: FSS 1 mm 30 km +0,63 vid 90 till 360 min (säkert, på träningen och valideringen), men sämre vid 0 till 30 min | 2026-11-22 | 4 experiment, 2 veckor | i kön (0300, 0301, 0310, 0311) |
 
 ## Vilande eller stängda
 
 | spår | varför | största säkra vinst | rapport |
 |---|---|---|---|
+| ensemble-rorelse | stängt 2026-11-29: på träningen inte bättre, blockmaxet och formen säkert sämre (Ensemble3 +0,0075) | +0,018 på snabb | kön 0360 till 0381 |
+| opera-analys | stängt 2026-11-29: med ringmasken och nivån är falska ekon fortfarande säkert fler; OPERA i analysens glapp ger inte mer än den spärren tar | +0,001 | kön 0340 till 0352 |
+| sammanslagning-lard | stängt 2026-11-29: modellen är säkert sämre över 400 m i nästan alla mått (23 till 26), troligen för att höjden saknas i domarens dag för träningen | +0,012 | kön 0413, 0417 |
+| sammanslagning-tvasteg | stängt 2026-11-29: ingen vinst, sämre i fjällen i alla tre varianterna | 0 | kön 0412, 0416, 0420 |
 | rorelse-lokal | stängt 2026-11-22, mättat: IDW-varianterna ger CSI +0,006 till +0,009 och sämre hopp, Farnebäck har 60 mått säkert sämre; taket för lokal förskjutning nås inte med rörelse ur historiken | +0,009 | kön 0110 till 0135 |
 | kallor-analys | stängt 2026-11-22: satellitens torrmask tar bort riktigt regn i fjällen och på lovartsidan (kvot våt över 400 m och på lovartsidan säkert sämre), A0OS har fortfarande fler falska ekon | +0,0002 | kön 0210 till 0232 |
 | kallor-bortfall | avgjort 2026-11-22: satelliten och mätarnas kvot gör ingen skillnad (kvoten troligen aldrig aktiv, se FylldM), OPERA är den stora vinsten och fortsätter som opera-bortfall | FSS 1 mm 30 km +0,63 (OPERA, 90 till 360 min) | kön 0220 till 0245 |
@@ -45,6 +45,10 @@ Taken (`"tak": true`) är diagnoser som ser facit; deras säkra vinst är svaret
 | glappet vid Riksgränsen (domaren) | fälld på falska ekon; H = 3 är på efter användarens beslut | | 0010 |
 
 ## Omprövningar
+
+### 2026-11-29, veckans genomgång
+
+Ingen säkerställd förbättring. Ett mönster går igen: det som höjer mängden (kvot våt) förlorar i fjällen och på lovartsidan (MAE över 400 m och på lovartsidan) eller får fler falska ekon vid torra mätare. CM40 föll bara på MAE på lovartsidan och K3 hade störst säker vinst (+0,062); båda prövas med A2T över 400 m. OPERA vid bortfall i nivå med SMHI föll bara vid 30 till 90 min, så den prövas efter 60 och 90 min. Den mjuka kanten gav ingen säker skillnad åt något håll (den späder ut både vinsten och förlusten) och läggs ner.
 
 ### 2026-11-23, sammanslagningen
 

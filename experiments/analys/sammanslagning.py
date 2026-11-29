@@ -339,7 +339,28 @@ class T50L40(_T):
     namn, L = "T50L40", 40.0
 
 
-SYSTEM = {c.namn: c for c in (L1, L2, CM20, CM40, CM80, CMm40, K1, K2, K3, T50, T35, T50L40)}
+# ---------------------------------------------------------------- vecka 3: terrängskydd
+
+class _Terrangskydd:
+    """Över HIGH_M (400 m) gäller A2T, där CM40 och K3 var sämre i MAE och kvot (kön 0410, 0419)."""
+
+    def _period(self, F1, m, sel, ratio_c, ratio_g, p):
+        ny = super()._period(F1, m, sel, ratio_c, ratio_g, p)
+        if self.elev is None:
+            return ny
+        a2t = a2.A2._period(self, F1, m, sel, ratio_c, ratio_g, p)
+        return np.where(self.elev > D.HIGH_M, a2t, ny).astype(np.float32)
+
+
+class CM40T(_Terrangskydd, CM40):
+    namn = "CM40T"
+
+
+class K3T(_Terrangskydd, K3):
+    namn = "K3T"
+
+
+SYSTEM = {c.namn: c for c in (L1, L2, CM20, CM40, CM80, CMm40, K1, K2, K3, T50, T35, T50L40, CM40T, K3T)}
 
 
 # ---------------------------------------------------------------- körningen

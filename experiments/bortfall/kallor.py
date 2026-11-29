@@ -200,3 +200,15 @@ class FylldOMK(FylldOMK30):
 
     namn = "kallor_FylldOMK"
     opera_efter_min = 0
+
+
+class FylldOM60(FylldOM30):
+    """OPERA skalad till SMHI:s nivå först efter 60 min (FylldOM30 var sämre bara vid 30 till 90 min, kön 0320)."""
+
+    namn = "kallor_FylldOM60"
+    opera_efter_min = 60
+
+
+class FylldOM90(FylldOM30):
+    namn = "kallor_FylldOM90"
+    opera_efter_min = 90
