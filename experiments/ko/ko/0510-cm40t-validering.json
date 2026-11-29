@@ -1,0 +1,37 @@
+{
+ "id": "0510-cm40t-validering",
+ "spar": "sammanslagning-cm",
+ "syfte": "Valideringen av CM40T, bara om bättre på träningen.",
+ "kor": [
+  [
+   "uv",
+   "run",
+   "python",
+   "experiments/analys/sammanslagning.py",
+   "kor",
+   "CM40T",
+   "--del",
+   "validering"
+  ],
+  [
+   "uv",
+   "run",
+   "python",
+   "experiments/analys/domare.py",
+   "tabell",
+   "CM40T",
+   "--mot",
+   "A2T",
+   "--del",
+   "validering"
+  ]
+ ],
+ "dom": {
+  "domare": "analys",
+  "fil": "/data/analys/domare_v2/tabell_CM40T_mot_A2T_validering.json"
+ },
+ "max_min": 900,
+ "om_battre": [
+  "0500-cm40t-traning"
+ ]
+}
