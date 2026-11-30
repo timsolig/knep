@@ -1,0 +1,34 @@
+{
+ "id": "0600-k3l-traning",
+ "spar": "sammanslagning-korrelation",
+ "syfte": "K3 med A2T över 400 m och på lovartsidan (K3T föll bara på MAE på lovartsidan, med kvot >1 mm +0,056).",
+ "kor": [
+  [
+   "uv",
+   "run",
+   "python",
+   "experiments/analys/sammanslagning.py",
+   "kor",
+   "K3L",
+   "--del",
+   "traning"
+  ],
+  [
+   "uv",
+   "run",
+   "python",
+   "experiments/analys/domare.py",
+   "tabell",
+   "K3L",
+   "--mot",
+   "A2T",
+   "--del",
+   "traning"
+  ]
+ ],
+ "dom": {
+  "domare": "analys",
+  "fil": "/data/analys/domare_v2/tabell_K3L_mot_A2T_traning.json"
+ },
+ "max_min": 900
+}

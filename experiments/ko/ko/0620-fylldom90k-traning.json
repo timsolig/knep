@@ -1,0 +1,26 @@
+{
+ "id": "0620-fylldom90k-traning",
+ "spar": "opera-bortfall",
+ "syfte": "OPERA i nivå efter 90 min med en smal mjuk kant (3 rutor); FylldOM90 föll bara på sömmen.",
+ "kor": [
+  [
+   "uv",
+   "run",
+   "python",
+   "experiments/bortfall/bortfallsdomare.py",
+   "kor",
+   "kallor:FylldOM90K",
+   "--del",
+   "traning",
+   "--processer",
+   "2"
+  ]
+ ],
+ "dom": {
+  "domare": "bortfall",
+  "system": "kallor:FylldOM90K",
+  "mot": "fylld",
+  "del": "traning"
+ },
+ "max_min": 600
+}

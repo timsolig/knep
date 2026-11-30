@@ -212,3 +212,11 @@ class FylldOM60(FylldOM30):
 class FylldOM90(FylldOM30):
     namn = "kallor_FylldOM90"
     opera_efter_min = 90
+
+
+class FylldOM90K(FylldOM90):
+    """FylldOM90 med en smal mjuk kant (3 rutor), bara över bandet där domaren mäter sömmen (FylldOM90 föll
+    bara på sömmen; den breda kanten om 8 rutor spädde ut hela vinsten)."""
+
+    namn = "kallor_FylldOM90K"
+    kant_px = 3

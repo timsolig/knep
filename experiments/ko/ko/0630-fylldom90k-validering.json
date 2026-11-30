@@ -1,0 +1,29 @@
+{
+ "id": "0630-fylldom90k-validering",
+ "spar": "opera-bortfall",
+ "syfte": "Valideringen av FylldOM90K, bara om bättre på träningen.",
+ "kor": [
+  [
+   "uv",
+   "run",
+   "python",
+   "experiments/bortfall/bortfallsdomare.py",
+   "kor",
+   "kallor:FylldOM90K",
+   "--del",
+   "validering",
+   "--processer",
+   "2"
+  ]
+ ],
+ "dom": {
+  "domare": "bortfall",
+  "system": "kallor:FylldOM90K",
+  "mot": "fylld",
+  "del": "validering"
+ },
+ "max_min": 600,
+ "om_battre": [
+  "0620-fylldom90k-traning"
+ ]
+}
