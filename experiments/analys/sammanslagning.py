@@ -360,7 +360,30 @@ class K3T(_Terrangskydd, K3):
     namn = "K3T"
 
 
-SYSTEM = {c.namn: c for c in (L1, L2, CM20, CM40, CM80, CMm40, K1, K2, K3, T50, T35, T50L40, CM40T, K3T)}
+class _Lovartskydd(_Terrangskydd):
+    """Som terrängskyddet, men A2T gäller också där rutan ligger på lovartsidan någon timme under dygnet
+    (domarens lovartmask), där K3T och CM40T fortfarande var sämre i MAE (kön 0500, 0501)."""
+
+    def falt(self, dag, matare, hours=range(24)):
+        lov = getattr(dag, "lovart", None)
+        self._skydd_mask = (dag.elev > D.HIGH_M) | (lov.any(axis=0) if lov is not None else False)
+        return super().falt(dag, matare, hours)
+
+    def _period(self, F1, m, sel, ratio_c, ratio_g, p):
+        ny = super(_Terrangskydd, self)._period(F1, m, sel, ratio_c, ratio_g, p)
+        a2t = a2.A2._period(self, F1, m, sel, ratio_c, ratio_g, p)
+        return np.where(self._skydd_mask, a2t, ny).astype(np.float32)
+
+
+class K3L(_Lovartskydd, K3):
+    namn = "K3L"
+
+
+class CM40L(_Lovartskydd, CM40):
+    namn = "CM40L"
+
+
+SYSTEM = {c.namn: c for c in (L1, L2, CM20, CM40, CM80, CMm40, K1, K2, K3, T50, T35, T50L40, CM40T, K3T, K3L, CM40L)}
 
 
 # ---------------------------------------------------------------- körningen

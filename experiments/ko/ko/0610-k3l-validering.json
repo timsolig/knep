@@ -1,0 +1,37 @@
+{
+ "id": "0610-k3l-validering",
+ "spar": "sammanslagning-korrelation",
+ "syfte": "Valideringen av K3L, bara om bättre på träningen.",
+ "kor": [
+  [
+   "uv",
+   "run",
+   "python",
+   "experiments/analys/sammanslagning.py",
+   "kor",
+   "K3L",
+   "--del",
+   "validering"
+  ],
+  [
+   "uv",
+   "run",
+   "python",
+   "experiments/analys/domare.py",
+   "tabell",
+   "K3L",
+   "--mot",
+   "A2T",
+   "--del",
+   "validering"
+  ]
+ ],
+ "dom": {
+  "domare": "analys",
+  "fil": "/data/analys/domare_v2/tabell_K3L_mot_A2T_validering.json"
+ },
+ "max_min": 900,
+ "om_battre": [
+  "0600-k3l-traning"
+ ]
+}
